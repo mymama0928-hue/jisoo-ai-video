@@ -10,7 +10,7 @@
   works.forEach(w => {
     const s = document.createElement('section'); s.id = w.id;
     s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.stills ? 'stills' : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
-    const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('') + (w.cast ? `<ul class="cast">${w.cast.map((c, i) => `<li><img src="media/cast_${i + 1}.jpg" alt="" loading="lazy">${c}</li>`).join('')}</ul>` : '')
+    const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('') + (w.cast ? `<ul class="cast">${w.cast.map((c, i) => `<li><img src="media/scene_${i + 1}.jpg" alt="" loading="lazy">${c}</li>`).join('')}</ul>` : '')
       : w.stills ? w.stills.map(([c, alt], i) => `<button data-i="${i}" aria-label="${c} 크게 보기"><img src="media/${w.id}_${i}.jpg" alt="${alt}" loading="lazy"></button>`).join('')
       : w.sheet ? `<img class="sheet" src="media/${w.id}_sheet.jpg" alt="${w.sheet}" loading="lazy">${vid(w.id, 'main')}`
       : vid(w.id, 'main') + w.cuts.map((t, i) => `<button class="cut" data-t="${t}" aria-label="${t}초 장면부터 보기"><img src="media/${w.id}_${i + 1}.jpg" alt="" loading="lazy"></button>`).join('');
