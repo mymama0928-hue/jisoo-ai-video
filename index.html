@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>김지수 AI 영상 포트폴리오</title>
+<meta name="description" content="기획부터 편집까지 만드는 AI 영상 제작자 김지수의 포트폴리오">
+<meta name="theme-color" content="#E0455A">
+<meta property="og:title" content="김지수 AI 영상 포트폴리오">
+<meta property="og:description" content="영화, 숏드라마, 캐릭터 릴스, 공모전 영상을 슬라이드로 넘겨 보는 포트폴리오">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mymama0928-hue.github.io/jisoo-ai-video/">
+<meta property="og:image" content="https://mymama0928-hue.github.io/jisoo-ai-video/media/moon_3.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tone="dark">
+<canvas id="silk" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="목차">
+  <a href="#cover">처음</a><a href="#profile">소개</a><a href="#reel">작품</a><a href="#process">제작 과정</a><a href="#contact">연락</a>
+</nav>
+
+<main id="deck" tabindex="-1">
+  <section class="slide cover" id="cover">
+    <h1 class="grow">2026<br>Portfolio</h1>
+    <p class="who">Kim Jisu<br><b>김지수</b></p>
+    <p class="intro">기획부터 편집까지 한 편을<br>끝까지 만드는 AI 영상 제작자</p>
+    <p class="mail"><a href="mailto:mymama0928@gmail.com">mymama0928@gmail.com</a></p>
+  </section>
+
+  <section class="slide contents" id="contents">
+    <h2>2026<br>Portfolio</h2>
+    <ol>
+      <li><a href="#profile">01 소개</a><p>경력, 교육, 수상, 사용 도구</p></li>
+      <li><a href="#reel">02 작품</a><p id="toc"></p></li>
+      <li><a href="#process">03 제작 과정</a><p>콘티 문장이 장면이 되기까지</p></li>
+    </ol>
+  </section>
+
+  <section class="slide profile" id="profile">
+    <p class="tag"><b>01</b> 소개</p>
+    <aside>
+      <h2>AI 영상 제작자<br>김지수</h2><i class="rule"></i>
+      <button class="avatar" id="avatar" aria-label="아바타 다시 재생"><video src="media/avatar.mp4" poster="media/avatar.jpg" muted playsinline preload="auto"></video></button>
+      <p><b>김지수</b><br>아바타는 슈가소녀</p>
+      <p class="links"><a href="mailto:mymama0928@gmail.com">mymama0928@gmail.com</a>
+      <a href="https://www.instagram.com/korean_croc_family/" target="_blank" rel="noopener">@korean_croc_family</a></p>
+    </aside>
+    <div class="cv">
+      <div><h3>경력</h3><i class="rule"></i><dl>
+        <dt>2025.11~</dt><dd>지수랩 대표</dd>
+        <dt>2024.09~</dt><dd>경기도 AI디지털배움터 강사, 보조강사</dd>
+        <dt>2025.04~08</dt><dd>드림닥터 마케팅, 홍보. 인스타그램 팔로워 83% 증가</dd>
+        <dt>2008~2011</dt><dd>이랜드월드 티니위니 지점장</dd></dl></div>
+      <div><h3>교육</h3><i class="rule"></i><dl>
+        <dt>2026.04~06</dt><dd>현장형 AX 전문강사 양성과정</dd>
+        <dt>2024.09~12</dt><dd>공공디자인 브랜드디자인, 전시디자인 690시간</dd>
+        <dt>2024.05~08</dt><dd>SNS 디지털마케팅 전문가과정 220시간</dd></dl></div>
+      <div><h3>수상</h3><i class="rule"></i><dl>
+        <dt>2026.09</dt><dd>AI 콘텐츠 창작자 풀사이클 과정 1기 대상</dd>
+        <dt>2026.06</dt><dd>현장형 AX 전문강사 양성과정 우수상</dd>
+        <dt>2025.08</dt><dd>경기콘텐츠진흥원 AI 콘텐츠 창작 아카데미 최우수상</dd></dl></div>
+      <div><h3>자격</h3><i class="rule"></i><dl>
+        <dt>2026.07</dt><dd>인공지능교육콘텐츠전문가 1급</dd>
+        <dt>2024.12</dt><dd>GTQid 인디자인 1급</dd>
+        <dt>2024.08</dt><dd>GTQ 포토샵 1급</dd></dl></div>
+      <div class="full"><h3>작품에 쓴 도구</h3><i class="rule"></i><div id="bars"></div></div>
+    </div>
+  </section>
+
+  <section class="slide process" id="process">
+    <p class="tag"><b>03</b> 제작 과정</p>
+    <div class="head"><h2>콘티 문장이<br>장면이 되기까지</h2><p>「사진첩 속 아랫장터」 기획안의 문장입니다. 문장을 누르면 그 문장으로 만든 장면이 나옵니다.</p></div>
+    <ol id="steps"></ol>
+    <div class="out"><video id="stepvideo" muted loop playsinline preload="none"></video></div>
+  </section>
+
+  <section class="slide cover" id="contact">
+    <h2 class="grow">2026<br>Portfolio</h2>
+    <p class="who">Kim Jisu<br><b>김지수</b></p>
+    <p class="intro"><a href="https://www.instagram.com/korean_croc_family/" target="_blank" rel="noopener">인스타그램</a><br><a href="https://www.youtube.com/@korean_croc_family" target="_blank" rel="noopener">유튜브</a><br><a href="https://mymama0928-hue.github.io/jisoo-portfolio/" target="_blank" rel="noopener">강의와 코칭</a></p>
+    <p class="mail"><a href="mailto:mymama0928@gmail.com">mymama0928@gmail.com</a></p>
+  </section>
+</main>
+
+<div class="pager">
+  <button id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next" aria-label="다음 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="works.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
