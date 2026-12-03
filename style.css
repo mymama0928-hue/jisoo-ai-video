@@ -27,7 +27,9 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
 .pager{position:fixed;z-index:5;right:calc(var(--u)*3 - 12px);bottom:10px;display:flex;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--soft)}
 .pager button{width:44px;height:44px;display:grid;place-items:center}.pager button:active{transform:scale(.94)}
 .pager svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pager #totop{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;padding:0 12px;margin-left:8px;font-weight:600}.pager #totop[hidden]{display:none}
+#count{min-width:54px;text-align:center}
+/* 넘김 단추가 밀리지 않게 TOP은 쪽수 위 오른쪽 여백에 따로 둔다 */
+.pager #totop{position:fixed;right:max(0px,calc((var(--u)*5 - 44px)/2));bottom:64px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;font-weight:600}.pager #totop[hidden]{display:none}
 #sound{position:fixed;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);min-height:44px;padding:0 20px;border-radius:22px;background:var(--deep);color:#fff;font-size:14px;font-weight:600}#sound[hidden]{display:none}
 .pager button:disabled{opacity:.3;cursor:default}
 [data-tone=dark] .pager{color:#fff}[data-tone=dark] .top a{color:#4A1220}
@@ -132,7 +134,7 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
   .top{left:0;right:0;gap:0;justify-content:space-around;height:48px;background:#fff;font-size:14px;transition:background-color .2s}
   [data-tone=dark] .top{background:linear-gradient(rgba(58,14,38,.55),rgba(58,14,38,0))}[data-tone=dark] .top a{color:#fff}
   .pager{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.pager>:not(#totop){display:none}
-  .pager #totop{flex-direction:column;gap:0;width:52px;height:52px;padding:0;margin:0;border-radius:50%;background:#fff;color:#A63A32;border:1px solid #F0C4BE;font-size:11px;line-height:1.1}
+  .pager #totop{position:static;width:52px;height:52px;border-radius:50%;background:#fff;color:#A63A32;border:1px solid #F0C4BE}
   .slide{height:auto;overflow:visible}
   #deck{scroll-padding-top:0}
   .cover{height:100dvh;padding:100px 24px}.cover :is(h1,h2){font-size:min(17vw,96px)}.intro{left:24px;bottom:84px}.mail{right:auto;left:24px;bottom:40px}#contact .intro{bottom:88px;line-height:2.1}.who{margin-top:28px}
