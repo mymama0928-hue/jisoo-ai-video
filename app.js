@@ -9,8 +9,9 @@
   const vid = (id, cls = '') => `<video class="${cls}" data-src="media/${id}.mp4" poster="media/${id}.jpg" controls muted playsinline preload="none" controlslist="nodownload"></video>`;
   works.forEach(w => {
     const s = document.createElement('section'); s.id = w.id;
-    s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
+    s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.stills ? 'stills' : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
     const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('')
+      : w.stills ? w.stills.map(([c, alt], i) => `<button data-i="${i}" aria-label="${c} 크게 보기"><img src="media/${w.id}_${i}.jpg" alt="${alt}" loading="lazy"></button>`).join('')
       : w.sheet ? `<img class="sheet" src="media/${w.id}_sheet.jpg" alt="${w.sheet}" loading="lazy">${vid(w.id, 'main')}`
       : vid(w.id, 'main') + w.cuts.map((t, i) => `<button class="cut" data-t="${t}" aria-label="${t}초 장면부터 보기"><img src="media/${w.id}_${i + 1}.jpg" alt="" loading="lazy"></button>`).join('');
     s.innerHTML = `<p class="tag"><b>02</b> 작품</p><div class="words"><div class="copy"><h2>${w.title.join('<br>')}</h2><p class="sub">${w.sub}</p><i class="rule"></i><p>${w.text}</p>`
@@ -40,6 +41,13 @@
   const face = $('#avatar video'), smile = () => { face.currentTime = 0; face.play().catch(() => {}); };
   $('#avatar').onclick = smile;
 
+  /* ---------- 장면 사진 크게 보기 ---------- */
+  const box = $('#box'), bi = box.querySelector('img'), bc = box.querySelector('p'); let at = 0, shots = [];
+  const show = i => { at = (i + shots.length) % shots.length; const im = shots[at].querySelector('img'); bi.src = im.src; bi.alt = im.alt; bc.textContent = shots[at].getAttribute('aria-label').replace(' 크게 보기', ''); };
+  $$('.stills .media button').forEach(b => b.onclick = () => { shots = [...b.parentElement.children]; show(+b.dataset.i); box.showModal(); });
+  box.onclick = e => { const d = e.target.closest('button')?.dataset.d; d ? show(at + +d) : box.close(); };
+  box.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(at + d); e.stopPropagation(); };
+
   /* ---------- 제작 과정 ---------- */
   const sv = $('#stepvideo'); let stepNow = 0;
   function step(i) {
@@ -60,6 +68,7 @@
     const p = part(i) === 'reel' ? first : part(i);
     $$('.top a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     $$('#deck video').forEach(v => { if (!s.contains(v)) v.pause(); });
+    [s, slides[i + 1]].forEach(e => e && e.querySelectorAll('img[loading]').forEach(m => m.loading = 'eager'));
     if (!calm) { const v = s.querySelector('.media video'); if (v) play(v); if (s.id === 'process') step(stepNow); if (s.id === 'profile') smile(); }
     history.replaceState(null, '', i ? '#' + s.id : location.pathname); paint();
   }
