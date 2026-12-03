@@ -27,6 +27,8 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
 .pager{position:fixed;z-index:5;right:calc(var(--u)*3 - 12px);bottom:10px;display:flex;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--soft)}
 .pager button{width:44px;height:44px;display:grid;place-items:center}.pager button:active{transform:scale(.94)}
 .pager svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pager #totop{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;padding:0 12px;margin-left:8px;font-weight:600}.pager #totop[hidden]{display:none}
+#sound{position:fixed;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);min-height:44px;padding:0 20px;border-radius:22px;background:var(--deep);color:#fff;font-size:14px;font-weight:600}#sound[hidden]{display:none}
 .pager button:disabled{opacity:.3;cursor:default}
 [data-tone=dark] .pager{color:#fff}[data-tone=dark] .top a{color:#4A1220}
 
@@ -93,9 +95,10 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
 .flat .media{width:min(58vw,calc((var(--h) - 10px)/.752));grid-template-columns:repeat(3,minmax(0,1fr))}
 .flat .main{grid-column:1/-1;aspect-ratio:16/9}.flat .cut{aspect-ratio:16/9}
 .croc .media{grid-template-columns:repeat(3,auto);gap:14px}
-.croc figure video{width:min(17.6vw,calc((var(--h) - 34px)*.5625));height:auto;aspect-ratio:9/16}.croc figcaption{margin-top:8px;font-size:14px}
+.croc figure video{width:min(17.6vw,calc((var(--h) - 76px)/2.3));height:auto;aspect-ratio:9/16}.croc figcaption{margin-top:8px;font-size:14px}
 
 /* 원화와 영상을 위아래로 짝지은 장, 이모티콘 모음과 영상을 나란히 둔 장 */
+.cast{grid-column:1/-1;width:0;min-width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;list-style:none;font-size:14px;line-height:1.4}.cast img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px}
 .hand figure video{width:min(17.6vw,calc((var(--h) - 34px)/2.445))}.hand figure img{width:min(17.6vw,calc((var(--h) - 34px)/2.445));aspect-ratio:3/2;object-fit:cover;border:1px solid #F0CFCA;border-bottom:0}
 .duo{--h:min(calc(100dvh - 124px),38vw)}.duo .media{grid-template-columns:auto auto;gap:14px}.duo .media>*{height:var(--h);width:auto}.duo .main{aspect-ratio:9/16}.duo .sheet{aspect-ratio:10/13;border:1px solid #F0CFCA}
 
@@ -128,7 +131,8 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
   body{font-size:15px}h3{font-size:15px}
   .top{left:0;right:0;gap:0;justify-content:space-around;height:48px;background:#fff;font-size:14px;transition:background-color .2s}
   [data-tone=dark] .top{background:linear-gradient(rgba(58,14,38,.55),rgba(58,14,38,0))}[data-tone=dark] .top a{color:#fff}
-  .pager{display:none}
+  .pager{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.pager>:not(#totop){display:none}
+  .pager #totop{flex-direction:column;gap:0;width:52px;height:52px;padding:0;margin:0;border-radius:50%;background:#fff;color:#A63A32;border:1px solid #F0C4BE;font-size:11px;line-height:1.1}
   .slide{height:auto;overflow:visible}
   #deck{scroll-padding-top:0}
   .cover{height:100dvh;padding:100px 24px}.cover :is(h1,h2){font-size:min(17vw,96px)}.intro{left:24px;bottom:84px}.mail{right:auto;left:24px;bottom:40px}#contact .intro{bottom:88px;line-height:2.1}.who{margin-top:28px}
@@ -144,7 +148,7 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
   .facts{grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 28px;margin-top:14px}.facts dd{font-size:16px}.croc .facts{gap:8px}.croc .facts dd{font-size:24px}
   .tall .media{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;width:min(100%,46dvh)}.tall .main{grid-row:auto;grid-column:1/-1;height:auto;width:100%}.tall .cut{aspect-ratio:1}
   .flat .media{width:100%}
-  .croc .media{grid-template-columns:repeat(3,68%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;max-width:calc(100vw - 30px)}.croc figure{scroll-snap-align:start}.croc figure video{width:100%}
+  .croc .media{grid-template-columns:repeat(3,68%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding:0 20px 14px 0;max-width:calc(100vw - 30px)}.croc figure{scroll-snap-align:start}.cast{position:sticky;left:0;min-width:0;width:calc(100vw - 50px);grid-template-columns:repeat(3,1fr)}.croc figure video{width:100%}
   .stills .media{grid-template-columns:repeat(3,1fr)}.stills .media button{height:auto;width:100%}
   .hand figure img{width:100%}.duo .media{grid-template-columns:1fr}.duo .media>*{width:100%;height:auto}.duo .main{width:min(100%,46dvh)}
   .process{grid-template-columns:1fr;grid-template-rows:none;padding:0 24px 64px}.process .head::before{display:none}.process .tag b{margin-left:0}.process .head{display:block;padding:14px 0 0}.process .head p{padding-top:12px}

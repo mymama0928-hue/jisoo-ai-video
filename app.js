@@ -6,11 +6,11 @@
   document.documentElement.classList.add('js');
 
   /* ---------- 작품 장 만들기 ---------- */
-  const vid = (id, cls = '') => `<video class="${cls}" data-src="media/${id}.mp4" poster="media/${id}.jpg" controls muted playsinline preload="none" controlslist="nodownload"></video>`;
+  const vid = (id, cls = '') => `<video class="${cls}" data-src="media/${id}.mp4" poster="media/${id}.jpg" controls playsinline preload="none" controlslist="nodownload"></video>`;
   works.forEach(w => {
     const s = document.createElement('section'); s.id = w.id;
     s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.stills ? 'stills' : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
-    const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('')
+    const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('') + (w.cast ? `<ul class="cast">${w.cast.map((c, i) => `<li><img src="media/cast_${i + 1}.jpg" alt="" loading="lazy">${c}</li>`).join('')}</ul>` : '')
       : w.stills ? w.stills.map(([c, alt], i) => `<button data-i="${i}" aria-label="${c} 크게 보기"><img src="media/${w.id}_${i}.jpg" alt="${alt}" loading="lazy"></button>`).join('')
       : w.sheet ? `<img class="sheet" src="media/${w.id}_sheet.jpg" alt="${w.sheet}" loading="lazy">${vid(w.id, 'main')}`
       : vid(w.id, 'main') + w.cuts.map((t, i) => `<button class="cut" data-t="${t}" aria-label="${t}초 장면부터 보기"><img src="media/${w.id}_${i + 1}.jpg" alt="" loading="lazy"></button>`).join('');
@@ -32,7 +32,18 @@
     v.addEventListener('play', () => $$('video').forEach(o => { if (o !== v && !o.closest('.avatar')) o.pause(); }));
     v.addEventListener('pointerdown', () => ready(v)); v.addEventListener('focus', () => ready(v));
   });
-  const play = v => { ready(v); v.play().catch(() => {}); };
+  // 소리를 켠 채 재생한다. 브라우저가 막으면 소리 없이 시작하고, 화면을 한 번 누르면 소리가 켜진다
+  let hush = false, wait = null; const snd = $('#sound');
+  const hold = v => { wait = v; snd.hidden = !v; };
+  const play = v => {
+    ready(v); v.muted = hush; hold(null);
+    v.play().catch(e => { if (e.name !== 'NotAllowedError') return; hold(v); v.muted = true; v.play().catch(() => {}); });
+  };
+  $$('.media video').forEach(v => {
+    v.addEventListener('volumechange', () => { if (v === wait) { if (!v.muted) { hold(null); hush = false; } } else if (!v.paused) hush = v.muted; });
+    v.addEventListener('pause', () => { if (v === wait) hold(null); });
+  });
+  ['pointerup', 'click', 'keydown'].forEach(t => document.addEventListener(t, e => { if (wait && e.target !== wait && e.key !== 'Escape') { const v = wait; hold(null); v.muted = false; } }, true));
   $$('.cut').forEach(b => b.onclick = () => {
     const v = b.parentElement.querySelector('video'), t = +b.dataset.t; ready(v);
     const go = () => { v.currentTime = t; play(v); };
@@ -64,11 +75,12 @@
   function enter(i) {
     if (i === cur) return; cur = i; const s = slides[i]; s.classList.add('on');
     document.body.dataset.tone = s.classList.contains('cover') ? 'dark' : 'light';
-    $('#count').textContent = `${i + 1} / ${slides.length}`; $('#prev').disabled = !i; $('#next').disabled = i === slides.length - 1;
+    $('#count').textContent = `${i + 1} / ${slides.length}`; $('#prev').disabled = !i; $('#next').disabled = i === slides.length - 1; $('#totop').hidden = !i;
     const p = part(i) === 'reel' ? first : part(i);
     $$('.top a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     $$('#deck video').forEach(v => { if (!s.contains(v)) v.pause(); });
     [s, slides[i + 1]].forEach(e => e && e.querySelectorAll('img[loading]').forEach(m => m.loading = 'eager'));
+    s.querySelectorAll('.media video').forEach(v => { v.preload = 'metadata'; ready(v); });
     if (!calm) { const v = s.querySelector('.media video'); if (v) play(v); if (s.id === 'process') step(stepNow); if (s.id === 'profile') smile(); }
     history.replaceState(null, '', i ? '#' + s.id : location.pathname); paint();
   }
@@ -79,7 +91,7 @@
     i = Math.max(0, Math.min(slides.length - 1, i));
     deck.scrollTo({ top: slides[i].offsetTop, behavior: calm || jump || Math.abs(i - cur) > 1 ? 'instant' : 'smooth' });
   }
-  $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+  $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1); $('#totop').onclick = () => { go(0); deck.focus({ preventScroll: true }); };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); go(slides.findIndex(s => '#' + s.id === a.hash)); });
   deck.addEventListener('wheel', e => {
     if (flow.matches || e.ctrlKey) return; e.preventDefault();
