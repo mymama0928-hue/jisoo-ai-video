@@ -61,6 +61,18 @@ window.WORKS = [
     text: '붓이 그은 한 획이 철길이 되고, 대동여지도 위에서 광명역의 노선으로 뻗습니다. 지도와 노선은 코드로 만든 모션그래픽입니다.',
     facts: [['출품', 'KTX광명역 AI 영상 공모전']], tools: ['Seedance', 'Nano Banana', 'GPT Image', 'Claude'], cuts: [3, 26.8, 56.5] },
 
+  { id: 'ceramic', ratio: '9/16', title: ['세라믹이', '사라진 세상'], sub: '공모전 출품작',
+    text: '휴대폰, 자동차, 반도체에서 세라믹이 하나씩 부서져 사라지는 하루.',
+    facts: [['출품', '세라믹 AI 영상 공모전']], cuts: [12.5, 27.5, 32.5] },
+
+  { id: 'gyeongsan', ratio: '16/9', title: ['먼저 온 AI'], sub: '공모전 출품작',
+    text: '한국말을 모르던 여행자가 경산에서 원효, 설총, 일연의 이야기를 만납니다.',
+    facts: [['출품', '경산 공모전']], cuts: [4.5, 31.5, 67.4] },
+
+  { id: 'sundae', ratio: '16/9', title: ['SUNDAE RUN'], sub: '공모전 출품작',
+    text: '순대 메뉴를 모으며 한옥 골목을 달리는 게임 화면 형식의 30초 광고.',
+    facts: [['출품', '순대실록 공모전']], cuts: [1.5, 7.5, 16.5] },
+
   { id: 'flower', ratio: '16/9', title: ['꽃이 꽃을', '피웁니다'], sub: '공모전 출품작',
     text: '농가가 함께 모은 몫을 빛나는 꽃잎으로 보여주는 30초 홍보영상.',
     facts: [['출품', '화훼자조금 AI 영상 공모전']], tools: ['Midjourney', 'Seedream', 'Seedance', 'Suno'], cuts: [4.4, 13.3, 25.1] },
