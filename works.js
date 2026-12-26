@@ -10,6 +10,11 @@ window.WORKS = [
     facts: [['화면비', '21:9 시네마스코프'], ['주제곡', '「化蝶飞向月中」']], link: ['영화 홍보 페이지 열기', 'https://mymama0928-hue.github.io/moon-fated-bond/'],
     tools: ['Midjourney', 'ChatGPT', 'Seedance', 'Suno', 'CapCut'], cuts: [48, 105.5, 192] },
 
+  { id: 'leon', ratio: '9/16', title: ['LEON', '레옹과 마틸다'], label: 'LEON', sub: '음악 단편, 2분 28초',
+    text: '비 젖은 골목에서 프레리도그 레옹이 상자 속 아기 고양이 마틸다를 만나 가족이 됩니다. 대사 없이 빗소리와 노래로 이야기를 끌고 갑니다. 콘티, 이미지, 영상, 음악, 자막까지 직접 만들었습니다.',
+    facts: [['주제곡', '「Léon et Mathilda」'], ['구분', 'AI 단편 습작']], note: '뤼크 베송 감독의 영화 「레옹」을 오마주했습니다.',
+    tools: ['GPT Image', 'Seedance', 'Suno'], cuts: [22.5, 91.5, 136] },
+
   { id: 'croc', title: ['Korean', 'Croc Family'], label: 'Korean Croc Family', sub: '캐릭터 계정',
     text: '악어 가족이 벌이는 집안 소동을 짧은 릴스로 만듭니다. 캐릭터 디자인부터 연출, 편집, 계정 운영까지 직접 합니다.',
     facts: [['커피 닦기 조회수', '909만'], ['커피 닦기 공유', '15.3만'], ['팔로워', '1.2만']],
@@ -78,7 +83,13 @@ window.WORKS = [
 
   { id: 'sugar', ratio: '16/9', title: ['녹지 않는', '오후'], sub: '뮤직비디오',
     text: '중력이 사라진 디저트 가게를 유영하는 소녀의 뮤직비디오. 주인공 슈가소녀는 제 아바타이기도 합니다.',
-    facts: [['주제곡', 'Macaron Sky'], ['구분', '개인 작품']], tools: ['Midjourney', 'Suno'], cuts: [9.8, 21.6, 33.4] }
+    facts: [['주제곡', 'Macaron Sky'], ['구분', '개인 작품']], tools: ['Midjourney', 'Suno'], cuts: [9.8, 21.6, 33.4] },
+
+  { id: 'pages', title: ['직접 만든', '웹페이지'], label: '직접 만든 웹페이지', sub: '홍보 페이지와 웹 교안',
+    text: '영상을 알리는 홍보 페이지와 수업에 쓰는 웹 교안도 AI와 대화하며 직접 만듭니다. 그림을 누르면 실제 페이지가 열립니다.', facts: [],
+    pages: [['chun', '제96회 춘향제 AI 영상 홍보', '공모전 출품 페이지', 'https://mymama0928-hue.github.io/jisoo-portfolio/%EC%B6%98%ED%96%A5%EC%A0%9C%20%EA%B3%B5%EB%AA%A8%EC%A0%84%20%EC%A0%9C%EC%B6%9C%20%EC%98%81%EC%83%81%20%ED%99%8D%EB%B3%B4/index.html'],
+      ['flow', 'AI 영상 워크플로우', '강의용 웹 교안, 7단계', 'https://mymama0928-hue.github.io/ai-video-workflow/#p5'],
+      ['free', '무지출 AI 영상 수업', '초보자용 웹 교안, 3일 과정', 'https://mymama0928-hue.github.io/jisoo-portfolio/%EB%AC%B4%EC%A7%80%EC%B6%9C%EC%98%81%EC%83%81%EC%88%98%EC%97%85_3%ED%9A%8C_js.html']] }
 ];
 
 // 제작 과정: 「사진첩 속 아랫장터」 기획안 콘티 문장과 실제 생성 클립
