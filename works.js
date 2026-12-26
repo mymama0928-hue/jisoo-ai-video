@@ -87,7 +87,7 @@ window.WORKS = [
 
   { id: 'pages', title: ['직접 만든', '웹페이지'], label: '직접 만든 웹페이지', sub: '홍보 페이지와 웹 교안',
     text: '영상을 알리는 홍보 페이지와 수업에 쓰는 웹 교안도 AI와 대화하며 직접 만듭니다. 그림을 누르면 실제 페이지가 열립니다.', facts: [],
-    pages: [['chun', '제96회 춘향제 AI 영상 홍보', '공모전 출품 페이지', 'https://mymama0928-hue.github.io/jisoo-portfolio/%EC%B6%98%ED%96%A5%EC%A0%9C%20%EA%B3%B5%EB%AA%A8%EC%A0%84%20%EC%A0%9C%EC%B6%9C%20%EC%98%81%EC%83%81%20%ED%99%8D%EB%B3%B4/index.html'],
+    pages: [['chun26', '제96회 춘향제 AI 영상 홍보', '공모전 출품 페이지', 'https://mymama0928-hue.github.io/jisoo-portfolio/%EC%B6%98%ED%96%A5%EC%A0%9C%20%EA%B3%B5%EB%AA%A8%EC%A0%84%20%EC%A0%9C%EC%B6%9C%20%EC%98%81%EC%83%81%20%ED%99%8D%EB%B3%B4/index.html'],
       ['flow', 'AI 영상 워크플로우', '강의용 웹 교안, 7단계', 'https://mymama0928-hue.github.io/ai-video-workflow/#p5'],
       ['free', '무지출 AI 영상 수업', '초보자용 웹 교안, 3일 과정', 'https://mymama0928-hue.github.io/jisoo-portfolio/%EB%AC%B4%EC%A7%80%EC%B6%9C%EC%98%81%EC%83%81%EC%88%98%EC%97%85_3%ED%9A%8C_js.html']] }
 ];
