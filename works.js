@@ -38,9 +38,9 @@ window.WORKS = [
   { id: 'stills', title: ['숏폼 드라마', '장면 사진'], label: '숏폼 드라마 장면 사진', sub: '비공개',
     text: '같은 작품의 장면 사진이라 함께 가려 두었습니다.', facts: [], secret: 15 },
 
-  { id: 'gimcheon', ratio: '9/20', title: ['사진첩 속', '아랫장터'], sub: '공모전 출품작',
+  { id: 'gimcheon', ratio: '9/20', title: ['사진첩 속', '아랫장터'], sub: '공모전 장려상 수상작',
     text: '휴대폰 사진첩을 넘기면 김천 아랫장터의 하루가 움직이고, 1954년의 같은 자리가 열립니다.',
-    facts: [['출품', '김천 AI 영상 공모전']], tools: ['Suno', 'Seedream', 'Seedance'], cuts: [9.2, 33.6, 45.8] },
+    facts: [['수상', '2026 김천 삼색이수 AI 영상 공모전 장려상']], tools: ['Suno', 'Seedream', 'Seedance'], cuts: [9.2, 33.6, 45.8] },
 
   { id: 'gwangmyeong', ratio: '16/9', title: ['한 획, 광명'], sub: '공모전 출품작',
     text: '붓이 그은 한 획이 철길이 되고, 대동여지도 위에서 광명역의 노선으로 뻗습니다. 지도와 노선은 코드로 만든 모션그래픽입니다.',
