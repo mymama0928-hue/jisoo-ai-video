@@ -7,10 +7,13 @@
 
   /* ---------- 작품 장 만들기 ---------- */
   const vid = (id, cls = '') => `<video class="${cls}" data-src="media/${id}.mp4" poster="media/${id}.jpg" controls playsinline preload="none" controlslist="nodownload"></video>`;
+  const veil = '<p class="veil"><b>비공개</b>제작 중인 작품이라<br>장면을 가려 두었습니다</p>', dim = (f, c = '') => `<img class="${c}" src="media/${f}.jpg" alt="" loading="lazy">`;
   works.forEach(w => {
     const s = document.createElement('section'); s.id = w.id;
-    s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.stills ? 'stills' : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
-    const media = w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('') + (w.cast ? `<ul class="cast">${w.cast.map((c, i) => `<li><img src="media/scene_${i + 1}.jpg" alt="" loading="lazy">${c}</li>`).join('')}</ul>` : '')
+    s.className = 'slide work ' + (w.set ? 'croc' + (w.set[0][2] ? ' hand' : '') : w.stills || w.secret > 0 ? 'stills' : w.sheet ? 'duo' : w.ratio === '16/9' ? 'flat' : 'tall'); if (w.ratio) s.style.setProperty('--r', w.ratio);
+    const media = w.secret === 'main' ? dim('veil_main', 'main') + [1, 2, 3].map(i => `<div class="cut">${dim('veil_main_' + i)}</div>`).join('') + veil
+      : w.secret ? Array.from({ length: w.secret }, (_, i) => `<div class="shut">${dim('veil_' + i)}</div>`).join('') + veil
+      : w.set ? w.set.map(([id, t, art]) => `<figure>${art ? `<img src="media/${id}_hand.jpg" alt="${art}" loading="lazy">` : ''}${vid(id)}<figcaption>${t}</figcaption></figure>`).join('') + (w.cast ? `<ul class="cast">${w.cast.map((c, i) => `<li><img src="media/scene_${i + 1}.jpg" alt="" loading="lazy">${c}</li>`).join('')}</ul>` : '')
       : w.stills ? w.stills.map(([c, alt], i) => `<button data-i="${i}" aria-label="${c} 크게 보기"><img src="media/${w.id}_${i}.jpg" alt="${alt}" loading="lazy"></button>`).join('')
       : w.sheet ? `<img class="sheet" src="media/${w.id}_sheet.jpg" alt="${w.sheet}" loading="lazy">${vid(w.id, 'main')}`
       : vid(w.id, 'main') + w.cuts.map((t, i) => `<button class="cut" data-t="${t}" aria-label="${t}초 장면부터 보기"><img src="media/${w.id}_${i + 1}.jpg" alt="" loading="lazy"></button>`).join('');

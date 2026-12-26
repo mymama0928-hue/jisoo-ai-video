@@ -112,6 +112,13 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
 #box img{height:min(84dvh,calc((100vw - 120px)*1.778));aspect-ratio:9/16;object-fit:cover}#box p{text-align:center;padding-top:10px}
 #box button{width:48px;height:64px;display:grid;place-items:center;flex:none;outline-offset:-4px}#box svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* 비공개 작품: 흐린 그림 위의 안내 */
+.media:has(.veil){position:relative}.tall img.main{object-fit:cover}
+.stills .shut{height:calc((var(--h) - 16px)/3);aspect-ratio:9/16;overflow:hidden}
+.veil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;padding:18px 28px;background:rgba(30,14,18,.78);color:#fff;text-align:center;line-height:1.6}
+.tall .veil{left:calc(var(--h)*.28125)}
+.veil b{display:block;font-size:22px;line-height:1.4}
+
 /* 정사각형에 가까운 창에서는 세로 영상을 줄여 글 자리를 지킨다 */
 .tall,.process{--h:min(calc(100dvh - 124px),60vw)}
 
@@ -149,9 +156,10 @@ h3{font-size:max(13px,calc(var(--u)*1.1));font-weight:700;color:var(--deep)}
   .words .copy{order:0}.media{order:1;align-self:start}.used{order:2;margin:8px 0 0}
   .facts{grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 28px;margin-top:14px}.facts dd{font-size:16px}.croc .facts{gap:8px}.croc .facts dd{font-size:24px}
   .tall .media{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;width:min(100%,46dvh)}.tall .main{grid-row:auto;grid-column:1/-1;height:auto;width:100%}.tall .cut{aspect-ratio:1}
+  .tall .veil{left:50%}
   .flat .media{width:100%}
   .croc .media{grid-template-columns:repeat(3,68%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding:0 20px 14px 0;max-width:calc(100vw - 30px)}.croc figure{scroll-snap-align:start}.cast{display:contents}.croc figure video{width:100%}
-  .stills .media{grid-template-columns:repeat(3,1fr)}.stills .media button{height:auto;width:100%}
+  .stills .media{grid-template-columns:repeat(3,1fr)}.stills .media :is(button,.shut){height:auto;width:100%}
   .hand figure img{width:100%}.duo .media{grid-template-columns:1fr}.duo .media>*{width:100%;height:auto}.duo .main{width:min(100%,46dvh)}
   .process{grid-template-columns:1fr;grid-template-rows:none;padding:0 24px 64px}.process .head::before{display:none}.process .tag b{margin-left:0}.process .head{display:block;padding:14px 0 0}.process .head p{padding-top:12px}
   .process .out{grid-column:1;grid-row:auto;order:2;height:56dvh;justify-self:center;margin-top:24px}#steps{gap:10px;padding-top:22px}#steps button{border-radius:20px;padding:12px 18px}#steps button[aria-current]::after{display:none}
